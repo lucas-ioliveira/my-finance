@@ -37,7 +37,7 @@ class ExpenseRepository:
         return expense
 
     @staticmethod
-    def create(user, description, notes, amount, category_id, due_date, payment_date, payment_method, receipt, repeat):
+    def create(user, description, notes, amount, category_id, due_date, payment_date, payment_method, receipt, repeat, status):
 
         for i in range(repeat):
             expense = Expense(
@@ -49,7 +49,8 @@ class ExpenseRepository:
                 due_date=due_date,
                 payment_date=payment_date,
                 payment_method=payment_method,
-                receipt=receipt
+                receipt=receipt,
+                status=status
             )
             expense.save()
             due_date += relativedelta(months=1)

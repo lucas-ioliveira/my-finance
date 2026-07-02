@@ -38,6 +38,7 @@ class ExpenseService:
         category_id = request.POST.get('categoria')
         payment_method = request.POST.get('forma_pagamento')
         receipt = request.FILES.get('file')
+        status = request.POST.get('status')
 
         try:
             amount = float(request.POST.get('valor').replace(',', '.'))
@@ -65,7 +66,7 @@ class ExpenseService:
         except (ValueError, TypeError):
             repeat = 1
 
-        ExpenseRepository.create(user, description, notes, amount, category_id, due_date, payment_date, payment_method, receipt, repeat)
+        ExpenseRepository.create(user, description, notes, amount, category_id, due_date, payment_date, payment_method, receipt, repeat, status)
 
     @staticmethod
     def update(request, expense_id):
