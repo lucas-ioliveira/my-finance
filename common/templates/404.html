@@ -1,43 +1,19 @@
 {% extends "base/base.html" %}
 {% load static %}
-{% load bootstrap4 %}
 
-{% block title %} MyFinance | 404{% endblock title %}
-
-{% block style %}
-
-body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 50px;
-}
-h1 {
-    font-size: 48px;
-    color:rgb(246, 47, 11);
-}
-p {
-    font-size: 20px;
-}
-a {
-    text-decoration: none;
-    color: #007bff;
-    font-size: 18px;
-}
-.container {
-    margin: 0 auto;
-}
-
-
-{% endblock style %}
+{% block title %}MyFinance | Página não encontrada{% endblock title %}
 
 {% block content %}
-
-    <div class="container">
-        <h1>404</h1>
-        <p>Página não encontrada!</p>
-        {% comment %} <igm src="{% static 'assets/img/error-404-monochrome.svg' %}" alt="404"> {% endcomment %}
-        <a href="{% url 'dashboard' %}">Clique aqui para voltar</a>
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light px-3">
+    <div class="text-center" style="max-width: 440px;">
+        <div class="display-1 fw-bold text-primary mb-2">404</div>
+        <h2 class="h4 fw-semibold text-dark mb-2">Página não encontrada</h2>
+        <p class="text-muted mb-4">
+            O endereço que você tentou acessar não existe ou foi movido.
+        </p>
+        <a href="{% url 'dashboard' %}" class="btn btn-primary px-4">
+            <i class="fa-solid fa-arrow-left me-2"></i>Voltar ao Dashboard
+        </a>
     </div>
-
-
+</div>
 {% endblock content %}

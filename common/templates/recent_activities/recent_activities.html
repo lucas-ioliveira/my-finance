@@ -1,6 +1,5 @@
 {% extends "base/base.html" %}
 {% load static %}
-{% load bootstrap4 %}
 
 {% block title %}MyFinance | Atividades Recentes{% endblock title %}
 
@@ -10,139 +9,151 @@
 <div id="layoutSidenav">
     {% include "partials/sidenav/_sidenav.html" %}
     <div id="layoutSidenav_content">
-        <main class="d-flex flex-column">
-            <div class="container-fluid px-4 d-flex flex-column flex-grow-1">
-            
-                <h1 class="mt-4">Atividades Recentes</h1>
-                <hr class="mt-0 mb-4">
+        <main>
+            <div class="container-fluid px-4 pb-5">
+
+                <!-- Header -->
+                <div class="page-header-bar">
+                    <div>
+                        <h1>Atividades Recentes</h1>
+                        <p class="page-header-subtitle">Histórico de criações, atualizações e exclusões registradas na sua conta</p>
+                    </div>
+                </div>
 
                 {% include "partials/messages/messages.html" %}
 
-                <div class="row flex-grow-1 mt-5">
-                    <div class="col-12 d-flex flex-column">
-                        {% if recent_creates %}
-                            <div class="card flex-grow-1 shadow-sm">
-                                <div class="card-header">
-                                    <i class="fa-solid fa-check"></i>
-                                    Criações recentes
-                                </div>
-                                <div class="card-body">
-                                    <div class="table-responsive h-100">
-                                        <table class="table table-striped mt-3">
-                                            <thead>
-                                                <tr>
-                                                    <th>Método</th>
-                                                    <th>Ação</th>
-                                                    <th>Descrição</th>
-                                                    <th>Data</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {% for item in recent_creates %}
-                                                    <tr>
-                                                        <td>
-                                                            {% if item.event_type == 1 %}
-                                                                <span class="badge rounded-pill bg-success">Criação</span>
-                                                            {% elif item.event_type == 2 %}
-                                                                <span class="badge rounded-pill bg-warning">Atualização</span>
-                                                            {% elif item.event_type == 3 %}
-                                                                <span class="badge rounded-pill bg-danger">Exclusão</span>
-                                                            {% endif %}
-                                                        </td>
-                                                        <td>{{ item.content_type }}</td>
-                                                        <td>{{ item.object_repr }}</td>
-                                                        <td>{{ item.datetime|date:"d/m/Y H:i" }}</td>
-                                                    </tr>
-                                                {% endfor %}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        {% endif %}
-                        
-                        {% if recent_updates %}
-                            <div class="card flex-grow-1 shadow-sm mt-3">
-                                <div class="card-header">
-                                    <i class="fa-solid fa-arrow-rotate-right"></i>
-                                    Atualizações recentes
-                                </div>
-                                <div class="card-body">
-                                    <div class="table-responsive h-100">
-                                        <table class="table table-striped mt-3">
-                                            <thead>
-                                                <tr>
-                                                    <th>Método</th>
-                                                    <th>Ação</th>
-                                                    <th>Descrição</th>
-                                                    <th>Data</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {% for item in recent_updates %}
-                                                    <tr>
-                                                        <td>
-                                                            {% if item.event_type == 1 %}
-                                                                <span class="badge rounded-pill bg-success">Criação</span>
-                                                            {% elif item.event_type == 2 %}
-                                                                <span class="badge rounded-pill bg-warning">Atualização</span>
-                                                            {% elif item.event_type == 3 %}
-                                                                <span class="badge rounded-pill bg-danger">Exclusão</span>
-                                                            {% endif %}
-                                                        </td>
-                                                        <td>{{ item.content_type }}</td>
-                                                        <td>{{ item.object_repr }}</td>
-                                                        <td>{{ item.datetime|date:"d/m/Y H:i" }}</td>
-                                                    </tr>
-                                                {% endfor %}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        {% endif %}
+                <div class="listing-card">
+                    <div class="listing-toolbar pb-0 border-bottom-0">
+                        <ul class="nav nav-tabs border-bottom-0" id="activitiesTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="tab-creates" data-bs-toggle="tab" data-bs-target="#pane-creates" type="button" role="tab">
+                                    <i class="fa-solid fa-plus-circle text-success me-1"></i>
+                                    Criações
+                                    <span class="badge bg-light text-dark border ms-1">{{ recent_creates|length }}</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="tab-updates" data-bs-toggle="tab" data-bs-target="#pane-updates" type="button" role="tab">
+                                    <i class="fa-solid fa-rotate text-warning me-1"></i>
+                                    Atualizações
+                                    <span class="badge bg-light text-dark border ms-1">{{ recent_updates|length }}</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="tab-deletes" data-bs-toggle="tab" data-bs-target="#pane-deletes" type="button" role="tab">
+                                    <i class="fa-regular fa-trash-can text-danger me-1"></i>
+                                    Exclusões
+                                    <span class="badge bg-light text-dark border ms-1">{{ recent_deletes|length }}</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
 
-                        {% if recent_deletes %}
-                            <div class="card flex-grow-1 shadow-sm mt-3">
-                                <div class="card-header">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                    Exclusões recentes
-                                </div>
-                                <div class="card-body">
-                                    <div class="table-responsive h-100">
-                                        <table class="table table-striped mt-3">
-                                            <thead>
-                                                <tr>
-                                                    <th>Método</th>
-                                                    <th>Ação</th>
-                                                    <th>Descrição</th>
-                                                    <th>Data</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {% for item in recent_deletes %}
-                                                    <tr>
-                                                        <td>
-                                                            {% if item.event_type == 1 %}
-                                                                <span class="badge rounded-pill bg-success">Criação</span>
-                                                            {% elif item.event_type == 2 %}
-                                                                <span class="badge rounded-pill bg-warning">Atualização</span>
-                                                            {% elif item.event_type == 3 %}
-                                                                <span class="badge rounded-pill bg-danger">Exclusão</span>
-                                                            {% endif %}
-                                                        </td>
-                                                        <td>{{ item.content_type }}</td>
-                                                        <td>{{ item.object_repr }}</td>
-                                                        <td>{{ item.datetime|date:"d/m/Y H:i" }}</td>
-                                                    </tr>
-                                                {% endfor %}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
+                    <div class="tab-content border-top" id="activitiesTabsContent">
+                        <!-- Criações -->
+                        <div class="tab-pane fade show active" id="pane-creates" role="tabpanel" aria-labelledby="tab-creates">
+                            <div class="table-responsive">
+                                <table class="finance-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 140px;">Evento</th>
+                                            <th style="width: 180px;">Módulo</th>
+                                            <th>Registro</th>
+                                            <th class="text-end" style="width: 170px;">Data e hora</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in recent_creates %}
+                                            <tr>
+                                                <td><span class="status-pill status-pill-success">Criação</span></td>
+                                                <td><span class="category-tag">{{ item.content_type }}</span></td>
+                                                <td><span class="item-title">{{ item.object_repr }}</span></td>
+                                                <td class="text-end"><span class="date-primary">{{ item.datetime|date:"d/m/Y H:i" }}</span></td>
+                                            </tr>
+                                        {% empty %}
+                                            <tr>
+                                                <td colspan="4">
+                                                    <div class="empty-state">
+                                                        <div class="empty-state-icon"><i class="fa-regular fa-clock"></i></div>
+                                                        <p class="small mb-0">Nenhuma criação recente registrada.</p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
                             </div>
-                        {%endif%}
+                        </div>
 
+                        <!-- Atualizações -->
+                        <div class="tab-pane fade" id="pane-updates" role="tabpanel" aria-labelledby="tab-updates">
+                            <div class="table-responsive">
+                                <table class="finance-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 140px;">Evento</th>
+                                            <th style="width: 180px;">Módulo</th>
+                                            <th>Registro</th>
+                                            <th class="text-end" style="width: 170px;">Data e hora</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in recent_updates %}
+                                            <tr>
+                                                <td><span class="status-pill status-pill-warning">Atualização</span></td>
+                                                <td><span class="category-tag">{{ item.content_type }}</span></td>
+                                                <td><span class="item-title">{{ item.object_repr }}</span></td>
+                                                <td class="text-end"><span class="date-primary">{{ item.datetime|date:"d/m/Y H:i" }}</span></td>
+                                            </tr>
+                                        {% empty %}
+                                            <tr>
+                                                <td colspan="4">
+                                                    <div class="empty-state">
+                                                        <div class="empty-state-icon"><i class="fa-regular fa-clock"></i></div>
+                                                        <p class="small mb-0">Nenhuma atualização recente registrada.</p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Exclusões -->
+                        <div class="tab-pane fade" id="pane-deletes" role="tabpanel" aria-labelledby="tab-deletes">
+                            <div class="table-responsive">
+                                <table class="finance-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 140px;">Evento</th>
+                                            <th style="width: 180px;">Módulo</th>
+                                            <th>Registro</th>
+                                            <th class="text-end" style="width: 170px;">Data e hora</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in recent_deletes %}
+                                            <tr>
+                                                <td><span class="status-pill status-pill-danger">Exclusão</span></td>
+                                                <td><span class="category-tag">{{ item.content_type }}</span></td>
+                                                <td><span class="item-title">{{ item.object_repr }}</span></td>
+                                                <td class="text-end"><span class="date-primary">{{ item.datetime|date:"d/m/Y H:i" }}</span></td>
+                                            </tr>
+                                        {% empty %}
+                                            <tr>
+                                                <td colspan="4">
+                                                    <div class="empty-state">
+                                                        <div class="empty-state-icon"><i class="fa-regular fa-clock"></i></div>
+                                                        <p class="small mb-0">Nenhuma exclusão recente registrada.</p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

@@ -15,13 +15,13 @@
                     var icon = "warning";
                     var title = "Atenção!";
                 {% else %}
-                    var icon = "question";
+                    var icon = "info";
                     var title = "Aviso!";
                 {% endif %}
-                
+
                 Swal.fire({
                     title: title,
-                    text: '{{ message }}',
+                    text: '{{ message|escapejs }}',
                     icon: icon,
                     confirmButtonText: 'Fechar',
                     confirmButtonColor: '#0d6efd'

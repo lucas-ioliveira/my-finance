@@ -2,7 +2,7 @@
 {% load static %}
 {% load humanize %}
 
-{% block title %}MyFinance | Dashboard{% endblock title%}
+{% block title %}MyFinance | Dashboard{% endblock title %}
 
 {% block content %}
 
@@ -12,117 +12,135 @@
     {% include "partials/sidenav/_sidenav.html" %}
     <div id="layoutSidenav_content">
         <main>
-            <div class="container-fluid px-4">
-                
-                <div class="d-flex justify-content-between align-items-center">
-                    <h1 class="mt-4">Dashboard</h1>
-                    <div class="d-flex align-items-center">
-                        <button class="btn btn-primary btn-sm" type="submit" data-bs-toggle="modal" data-bs-target="#modalFiltroDatas" title="Filtrar">
-                            <i class="fa-solid fa-filter"></i>
-                            Período
+            <div class="container-fluid px-4 pb-5">
+
+                <!-- Header -->
+                <div class="page-header-bar">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p class="page-header-subtitle">
+                            {% if request.GET.date_filter and request.GET.initial_date and request.GET.final_date %}
+                                Exibindo período de {{ request.GET.initial_date }} até {{ request.GET.final_date }}
+                            {% else %}
+                                Visão geral das suas finanças no mês atual
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if request.GET.date_filter %}
+                            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-sm">
+                                <i class="fa-solid fa-rotate-left me-1"></i> Limpar período
+                            </a>
+                        {% endif %}
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalFiltroDatas">
+                            <i class="fa-solid fa-calendar-days me-1"></i> Filtrar período
                         </button>
                     </div>
-                </div>      
-                
-                <hr class="mt-0 mb-4">
-                
-                <!-- Primeira linha com as 4 cards -->
-                <div class="row mt-5">
-                    <div class="col-xl-3 col-md-6 col-sm-12">
-                        <div class="card bg-success text-white mb-4">
-                            <div class="card-body">Receitas
-                                {% if revenues_total %}
-                                    <h3 class="card-title">R$ {{ revenues_total|floatformat:2|intcomma }}</h3>
-                                {% else %}
-                                    <h3 class="card-title">R$ 0,00</h3>
-                                {% endif %}
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="kpi-card">
+                            <div class="kpi-label">
+                                <span>Receitas</span>
+                                <span class="kpi-icon-box kpi-icon-success">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </span>
                             </div>
-                            <div class="card-footer d-flex align-items-center justify-content-between">
-                                <a class="small text-white stretched-link" href="{% url 'revenue' %}">Ver Detalhes</a>
-                                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-                            </div>
+                            <p class="kpi-value text-revenue">R$ {{ revenues_total|default:0|floatformat:2|intcomma }}</p>
+                            <a class="kpi-card-link" href="{% url 'revenue' %}">
+                                <span>Ver receitas</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="col-xl-3 col-md-6 col-sm-12">
-                        <div class="card bg-danger text-white mb-4">
-                            <div class="card-body">Despesas
-                                {% if expense_total %}
-                                    <h3 class="card-title">R$ {{ expense_total|floatformat:2|intcomma }}</h3>
-                                {% else %}
-                                    <h3 class="card-title">R$ 0,00</h3>
-                                {% endif %}
+                    <div class="col-xl-3 col-md-6">
+                        <div class="kpi-card">
+                            <div class="kpi-label">
+                                <span>Despesas</span>
+                                <span class="kpi-icon-box kpi-icon-danger">
+                                    <i class="fa-solid fa-arrow-trend-down"></i>
+                                </span>
                             </div>
-                            <div class="card-footer d-flex align-items-center justify-content-between">
-                                <a class="small text-white stretched-link" href="{% url 'expense' %}">Ver Detalhes</a>
-                                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-                            </div>
+                            <p class="kpi-value text-expense">R$ {{ expense_total|default:0|floatformat:2|intcomma }}</p>
+                            <a class="kpi-card-link" href="{% url 'expense' %}">
+                                <span>Ver despesas</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="col-xl-3 col-md-6 col-sm-12">
-                        <div class="card bg-primary text-white mb-4">
-                            <div class="card-body">Investimentos
-                                {% if investments_total %}
-                                    <h3 class="card-title">R$ {{ investments_total|floatformat:2|intcomma }}</h3>
-                                {% else %}
-                                    <h3 class="card-title">R$ 0,00</h3>
-                                {% endif %}
+                    <div class="col-xl-3 col-md-6">
+                        <div class="kpi-card">
+                            <div class="kpi-label">
+                                <span>Investimentos</span>
+                                <span class="kpi-icon-box kpi-icon-primary">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </span>
                             </div>
-                            <div class="card-footer d-flex align-items-center justify-content-between">
-                                <a class="small text-white stretched-link" href="{% url 'investments' %}">Ver Detalhes</a>
-                                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-                            </div>
+                            <p class="kpi-value text-investment">R$ {{ investments_total|default:0|floatformat:2|intcomma }}</p>
+                            <a class="kpi-card-link" href="{% url 'investments' %}">
+                                <span>Ver investimentos</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="col-xl-3 col-md-6 col-sm-12">
-                        <div class="card bg-info text-white mb-4">
-                            <div class="card-body">Saldo
-                                {% if balance %}
-                                    <h3 class="card-title">R$ {{ balance|floatformat:2|intcomma }}</h3>
-                                {% else %}
-                                    <h3 class="card-title">R$ 0,00</h3>
-                                {% endif %}
+                    <div class="col-xl-3 col-md-6">
+                        <div class="kpi-card">
+                            <div class="kpi-label">
+                                <span>Saldo</span>
+                                <span class="kpi-icon-box kpi-icon-info">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </span>
                             </div>
-                            {% comment %} <div class="card-footer d-flex align-items-center justify-content-between">
-                                <a class="small text-white stretched-link" href="{% url 'investments' %}">Ver Detalhes</a>
-                                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
-                            </div> {% endcomment %}
+                            <p class="kpi-value {% if balance < 0 %}text-expense{% else %}text-revenue{% endif %}">
+                                R$ {{ balance|default:0|floatformat:2|intcomma }}
+                            </p>
+                            <div class="kpi-card-link text-muted" style="cursor: default;">
+                                <span>Receitas − Despesas</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="row mt-3">
-
-                    <div class="col-xl-6 col-md-6 col-sm-12">
-                        <div class="card mb-6 shadow-sm">
-                            <div class="card-header">
-                                <i class="fa-solid fa-chart-pie me-1"></i>
-                                Resumo por categoria
+                <!-- Charts -->
+                <div class="row g-3">
+                    <div class="col-xl-6 col-12">
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <i class="fa-solid fa-chart-pie text-primary"></i>
+                                <span>Resumo por categoria</span>
                             </div>
-                            
-                            <div class="card-body d-flex justify-content-center">
-                                
-                                <div style="max-width:545px; width: 100%;">
+                            <div class="chart-card-body">
+                                <div id="pieChartContainer" style="max-width: 420px; width: 100%;">
                                     <canvas id="myPieChart"></canvas>
                                 </div>
-                                
+                                <div id="pieChartEmpty" class="empty-state d-none py-4">
+                                    <div class="empty-state-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                                    <p class="small mb-0">Sem despesas por categoria no período selecionado.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-xl-6 col-md-6 col-sm-12">
-                        <div class="card mb-6 shadow-sm">
-                            <div class="card-header">
-                                <i class="fa-solid fa-chart-bar me-1"></i>
-                                Evolução das despesas
+                    <div class="col-xl-6 col-12">
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <i class="fa-solid fa-chart-column text-danger"></i>
+                                <span>Evolução das despesas</span>
                             </div>
-                            
-                            <div class="card-body">
-                                <canvas id="myBarChart"></canvas>
+                            <div class="chart-card-body">
+                                <div id="barChartContainer" style="width: 100%;">
+                                    <canvas id="myBarChart"></canvas>
+                                </div>
+                                <div id="barChartEmpty" class="empty-state d-none py-4">
+                                    <div class="empty-state-icon"><i class="fa-solid fa-chart-column"></i></div>
+                                    <p class="small mb-0">Sem histórico de despesas para exibir.</p>
+                                </div>
                             </div>
-                            
                         </div>
                     </div>
                 </div>
@@ -130,36 +148,28 @@
             </div>
         </main>
 
-        <div class="modal fade" id="modalFiltroDatas" tabindex="-1" role="dialog" aria-labelledby="labelmodalFiltroDatas" aria-hidden="true">
-            <div class="modal-dialog modal-lg">
+        <!-- Modal Filtrar Período -->
+        <div class="modal fade" id="modalFiltroDatas" tabindex="-1" aria-labelledby="labelmodalFiltroDatas" aria-hidden="true">
+            <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Filtrar Período</h5>
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                        </button>
+                        <h5 class="modal-title" id="labelmodalFiltroDatas">Filtrar Período</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                     </div>
                     <div class="modal-body">
-                        <form  id="formEditReceita" method="GET" action="{% url 'dashboard' %}">
-                            {% csrf_token %}
-
-                            <div class="row mb-2">
-                            
+                        <form id="formFiltroDashboard" method="GET" action="{% url 'dashboard' %}">
+                            <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label for="medico" class="form-label">Data inicial</label>
-                                    <input type="date" placeholder="Digite o valor" class="form-control"  id="initial_date" name="initial_date" required>
+                                    <label for="initial_date" class="form-label">Data inicial</label>
+                                    <input type="date" class="form-control" id="initial_date" name="initial_date" value="{{ request.GET.initial_date }}" required>
                                 </div>
-
                                 <div class="col-md-6">
-                                    <label for="medico" class="form-label">Data final</label>
-                                    <input type="date" placeholder="Digite o valor" class="form-control"  id="final_date" name="final_date" required>
+                                    <label for="final_date" class="form-label">Data final</label>
+                                    <input type="date" class="form-control" id="final_date" name="final_date" value="{{ request.GET.final_date }}" required>
                                 </div>
-
                                 <input type="hidden" name="date_filter" value="true">
-
                             </div>
-
-                            <div class="modal-footer" style="margin-top:60px;">
+                            <div class="modal-footer mt-4 px-0 pb-0">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
                                 <button type="submit" class="btn btn-primary">Filtrar</button>
                             </div>
@@ -176,53 +186,91 @@
 {% include "partials/messages/messages.html" %}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script>
-
     const pieLabels = {{ pie_labels|safe }};
     const pieData = {{ pie_data|safe }};
-    
     const barLabels = {{ bar_labels|safe }};
     const barData = {{ bar_data|safe }};
 
-    // 1. Configurando e Renderizando o Gráfico de Pizza
-    const ctxPie = document.getElementById('myPieChart').getContext('2d');
-    new Chart(ctxPie, {
-        type: 'pie',
-        data: {
-            labels: pieLabels,
-            datasets: [{
-                data: pieData,
-                backgroundColor: ['#28a745', '#dc3545', '#007bff'],
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: { position: 'bottom' }
-            }
-        }
-    });
+    const brlFormat = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 
-    // 2. Configurando e Renderizando o Gráfico de Barras
-    const ctxBar = document.getElementById('myBarChart').getContext('2d');
-    new Chart(ctxBar, {
-        type: 'bar',
-        data: {
-            labels: barLabels,
-            datasets: [{
-                label: 'Despesas Mensais',
-                data: barData,
-                backgroundColor: '#dc3545',
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { beginAtZero: true }
+    const chartPalette = [
+        '#2563eb', '#dc2626', '#16a34a', '#d97706', '#7c3aed',
+        '#0891b2', '#db2777', '#4f46e5', '#059669', '#ea580c'
+    ];
+
+    if (pieData && pieData.length > 0 && pieData.some(v => Number(v) > 0)) {
+        const ctxPie = document.getElementById('myPieChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: pieLabels,
+                datasets: [{
+                    data: pieData,
+                    backgroundColor: pieLabels.map((_, i) => chartPalette[i % chartPalette.length]),
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '62%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => `${ctx.label}: ${brlFormat(ctx.parsed)}`
+                        }
+                    }
+                }
             }
-        }
-    });
+        });
+    } else {
+        document.getElementById('pieChartContainer').classList.add('d-none');
+        document.getElementById('pieChartEmpty').classList.remove('d-none');
+    }
+
+    if (barData && barData.length > 0) {
+        const ctxBar = document.getElementById('myBarChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: barLabels,
+                datasets: [{
+                    label: 'Despesas Mensais',
+                    data: barData,
+                    backgroundColor: 'rgba(220, 38, 38, 0.82)',
+                    hoverBackgroundColor: '#dc2626',
+                    borderRadius: 6,
+                    maxBarThickness: 44,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => `Despesas: ${brlFormat(ctx.parsed.y)}`
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: (val) => brlFormat(val) },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    } else {
+        document.getElementById('barChartContainer').classList.add('d-none');
+        document.getElementById('barChartEmpty').classList.remove('d-none');
+    }
 </script>
 
 {% endblock content %}
