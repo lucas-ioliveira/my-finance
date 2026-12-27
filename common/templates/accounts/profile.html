@@ -311,7 +311,7 @@
         const cep = cepInput.value.replace(/\D/g, '');
 
         if (!cep || cep.length !== 8) {
-            Swal.fire({ title: 'CEP inválido', text: 'Por favor, insira um CEP com 8 dígitos.', icon: 'warning', confirmButtonColor: '#0d6efd' });
+            Swal.fire({ title: 'CEP inválido', text: 'Por favor, insira um CEP com 8 dígitos.', icon: 'warning', confirmButtonColor: '#059669' });
             return;
         }
 
@@ -330,11 +330,11 @@
                     document.getElementById('uf').value = data.cep_info.estado || '';
                     document.getElementById('numero').focus();
                 } else {
-                    Swal.fire({ title: 'Não encontrado', text: 'CEP inválido ou não encontrado.', icon: 'info', confirmButtonColor: '#0d6efd' });
+                    Swal.fire({ title: 'Não encontrado', text: 'CEP inválido ou não encontrado.', icon: 'info', confirmButtonColor: '#059669' });
                 }
             })
             .catch(() => {
-                Swal.fire({ title: 'Erro', text: 'Não foi possível consultar o CEP. Tente novamente.', icon: 'error', confirmButtonColor: '#0d6efd' });
+                Swal.fire({ title: 'Erro', text: 'Não foi possível consultar o CEP. Tente novamente.', icon: 'error', confirmButtonColor: '#059669' });
             });
     }
 </script>
