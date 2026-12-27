@@ -21,8 +21,8 @@ from wallet.repositories.revanue.repository import RevenueRepository
 class CategoryView(View):
     def get(self, request):
         try:
-            categories = CategoryService.get_all(request)
-            return render(request, 'wallet/category.html', {'categories': categories})
+            context = CategoryService.get_listing_context(request)
+            return render(request, 'wallet/category.html', context)
         except Exception:
             messages.error(request, "Erro ao listar categorias!")
             return redirect('dashboard')
@@ -53,7 +53,7 @@ class CategoryEditView(View):
 class CategoryDeleteView(View):
     def post(self, request, category_id):
         try:
-            CategoryService.delete(category_id)
+            CategoryService.delete(category_id, request.user)
             messages.success(request, "Categoria removida com sucesso!")
             return redirect('category')
         except Exception:
@@ -67,12 +67,12 @@ class RevenueView(View):
         try:
             categorias = CategoryRepository.get_all(request.user)
             status = RevenueRepository.get_all_status()
-            revenue = RevenueService.get_all(request)
+            listing = RevenueService.get_listing_context(request)
 
             context = {
-                'revenue': revenue,
                 'status': status,
-                'categorias': categorias
+                'categorias': categorias,
+                **listing,
             }
             return render(request, 'wallet/revenue.html', context)
         except Exception:
@@ -105,7 +105,7 @@ class RevenueEditView(View):
 class RevenueDeleteView(View):
     def post(self, request, revenue_id):
         try:
-            RevenueService.delete(revenue_id)
+            RevenueService.delete(revenue_id, request.user)
             messages.success(request, "Receita removida com sucesso!")
             return redirect('revenue')
         except Exception:
@@ -117,11 +117,25 @@ class RevenueDeleteView(View):
 class RevenueCloneView(View):
     def post(self, request, revenue_id):
         try:
-            RevenueRepository.clone(revenue_id)
+            RevenueRepository.clone(revenue_id, request.user)
             messages.success(request, "Receita clonada com sucesso!")
             return redirect('revenue')
         except Exception:
             messages.error(request, "Erro ao clonar receita!")
+            return redirect('revenue')
+
+
+@method_decorator(login_required, name='dispatch')
+class RevenueReceiptView(View):
+    def get(self, request, revenue_id):
+        try:
+            response = RevenueService.download_receipt(request, revenue_id)
+            if not response:
+                messages.error(request, "Comprovante não encontrado!")
+                return redirect('revenue')
+            return response
+        except Exception:
+            messages.error(request, "Erro ao carregar arquivo!")
             return redirect('revenue')
 
 
@@ -131,11 +145,11 @@ class ExpenseView(View):
         try:
             categorias = CategoryRepository.get_all(request.user)
             status = ExpenseRepository.get_all_status()
-            expense = ExpenseService.get_all(request)
+            listing = ExpenseService.get_listing_context(request)
             context = {
-                'expense': expense,
                 'status': status,
                 'categorias': categorias,
+                **listing,
             }
             return render(request, 'wallet/expense.html', context)
         except Exception:
@@ -168,7 +182,7 @@ class ExpenseEditView(View):
 class ExpenseDeleteView(View):
     def post(self, request, expense_id):
         try:
-            ExpenseService.delete(expense_id)
+            ExpenseService.delete(expense_id, request.user)
             messages.success(request, "Despesa removida com sucesso!")
             return redirect('expense')
         except Exception:
@@ -180,7 +194,7 @@ class ExpenseDeleteView(View):
 class ExpenseCloneView(View):
     def post(self, request, expense_id):
         try:
-            ExpenseRepository.clone(expense_id)
+            ExpenseRepository.clone(expense_id, request.user)
             messages.success(request, "Despesa clonada com sucesso!")
             return redirect('expense')
         except Exception:
@@ -192,8 +206,11 @@ class ExpenseCloneView(View):
 class ExpenseReceiptView(View):
     def get(self, request, expense_id):
         try:
-            return ExpenseService.download_receipt(request, expense_id)
-
+            response = ExpenseService.download_receipt(request, expense_id)
+            if not response:
+                messages.error(request, "Comprovante não encontrado!")
+                return redirect('expense')
+            return response
         except Exception:
             messages.error(request, "Erro ao carregar arquivo!")
             return redirect('expense')
@@ -205,11 +222,11 @@ class InvestmentsView(View):
         try:
             categorias = CategoryRepository.get_all(request.user)
             status = InvestmentsRepository.get_all_status()
-            investments = InvestmentsService.get_all(request)
+            listing = InvestmentsService.get_listing_context(request)
             context = {
-                'investments': investments,
                 'status': status,
-                'categorias': categorias
+                'categorias': categorias,
+                **listing,
             }
             return render(request, 'wallet/investments.html', context)
         except Exception:
@@ -219,7 +236,7 @@ class InvestmentsView(View):
     def post(self, request):
         try:
             InvestmentsService.create(request)
-            messages.success(request, "Investimento cadastrada com sucesso!")
+            messages.success(request, "Investimento cadastrado com sucesso!")
             return redirect('investments')
         except Exception as e:
             messages.error(request, str(e))
@@ -242,7 +259,7 @@ class InvestmentsEditView(View):
 class InvestmentsDeleteView(View):
     def post(self, request, investments_id):
         try:
-            InvestmentsService.delete(investments_id)
+            InvestmentsService.delete(investments_id, request.user)
             messages.success(request, "Investimento removido com sucesso!")
             return redirect('investments')
         except Exception:
@@ -254,9 +271,23 @@ class InvestmentsDeleteView(View):
 class InvestmentsCloneView(View):
     def post(self, request, investments_id):
         try:
-            InvestmentsRepository.clone(investments_id)
+            InvestmentsRepository.clone(investments_id, request.user)
             messages.success(request, "Investimento clonado com sucesso!")
             return redirect('investments')
         except Exception:
             messages.error(request, "Erro ao clonar investimento!")
+            return redirect('investments')
+
+
+@method_decorator(login_required, name='dispatch')
+class InvestmentsReceiptView(View):
+    def get(self, request, investments_id):
+        try:
+            response = InvestmentsService.download_receipt(request, investments_id)
+            if not response:
+                messages.error(request, "Comprovante não encontrado!")
+                return redirect('investments')
+            return response
+        except Exception:
+            messages.error(request, "Erro ao carregar arquivo!")
             return redirect('investments')

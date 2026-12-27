@@ -1,17 +1,38 @@
-<div style="display:flex; justify-content:flex-end; width:100%;">
-    <nav aria-label="Page navigation example">
-        <ul class="pagination">
+{% if revenue.paginator.count > 0 %}
+<div class="listing-footer">
+    <div class="small text-muted">
+        Mostrando <strong>{{ revenue.start_index }}–{{ revenue.end_index }}</strong> de <strong>{{ revenue.paginator.count }}</strong> registros
+    </div>
+    {% if revenue.paginator.num_pages > 1 %}
+    <nav aria-label="Paginação de receitas">
+        <ul class="pagination pagination-sm">
+            {% if revenue.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ revenue.previous_page_number }}{% if query_params %}&{{ query_params }}{% endif %}" aria-label="Anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link"><i class="fa-solid fa-chevron-left"></i></span></li>
+            {% endif %}
+
             {% for pagina in revenue.paginator.page_range %}
-                {% if revenue.number == pagina %}
-                    <li class="page-item active">
-                        <a class="page-link" href="?page={{ pagina }}&search={{ request.GET.search }}">{{ pagina }}</a>
-                    </li>
-                {% else %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ pagina }}&search={{ request.GET.search }}">{{ pagina }}</a>
-                    </li>
-                {% endif %}
+                <li class="page-item {% if revenue.number == pagina %}active{% endif %}">
+                    <a class="page-link" href="?page={{ pagina }}{% if query_params %}&{{ query_params }}{% endif %}">{{ pagina }}</a>
+                </li>
             {% endfor %}
+
+            {% if revenue.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ revenue.next_page_number }}{% if query_params %}&{{ query_params }}{% endif %}" aria-label="Próxima">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link"><i class="fa-solid fa-chevron-right"></i></span></li>
+            {% endif %}
         </ul>
     </nav>
+    {% endif %}
 </div>
+{% endif %}

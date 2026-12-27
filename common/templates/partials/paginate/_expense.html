@@ -1,17 +1,38 @@
-<div style="display:flex; justify-content:flex-end; width:100%;">
-    <nav aria-label="Page navigation example">
-        <ul class="pagination">
+{% if expense.paginator.count > 0 %}
+<div class="listing-footer">
+    <div class="small text-muted">
+        Mostrando <strong>{{ expense.start_index }}–{{ expense.end_index }}</strong> de <strong>{{ expense.paginator.count }}</strong> registros
+    </div>
+    {% if expense.paginator.num_pages > 1 %}
+    <nav aria-label="Paginação de despesas">
+        <ul class="pagination pagination-sm">
+            {% if expense.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ expense.previous_page_number }}{% if query_params %}&{{ query_params }}{% endif %}" aria-label="Anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link"><i class="fa-solid fa-chevron-left"></i></span></li>
+            {% endif %}
+
             {% for pagina in expense.paginator.page_range %}
-                {% if expense.number == pagina %}
-                    <li class="page-item active">
-                        <a class="page-link" href="?page={{ pagina }}&search={{ request.GET.search }}">{{ pagina }}</a>
-                    </li>
-                {% else %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ pagina }}">{{ pagina }}</a>
-                    </li>
-                {% endif %}
+                <li class="page-item {% if expense.number == pagina %}active{% endif %}">
+                    <a class="page-link" href="?page={{ pagina }}{% if query_params %}&{{ query_params }}{% endif %}">{{ pagina }}</a>
+                </li>
             {% endfor %}
+
+            {% if expense.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ expense.next_page_number }}{% if query_params %}&{{ query_params }}{% endif %}" aria-label="Próxima">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link"><i class="fa-solid fa-chevron-right"></i></span></li>
+            {% endif %}
         </ul>
     </nav>
+    {% endif %}
 </div>
+{% endif %}

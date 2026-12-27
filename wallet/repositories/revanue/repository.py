@@ -19,7 +19,7 @@ class RevenueRepository:
 
     @staticmethod
     def get_by_payment_date(initial_date, final_date, user):
-        return Revenue.objects.filter(payment_date__range=[initial_date, final_date], user=user)
+        return Revenue.objects.filter(payment_date__range=[initial_date, final_date], user=user, active=True)
 
     @staticmethod
     def create(user, description, notes, amount, category, payment_date, payment_method, receipt):
@@ -31,8 +31,8 @@ class RevenueRepository:
         revenue.save()
 
     @staticmethod
-    def update(revenue_id, description, notes, amount, category, payment_date, payment_method, receipt, status):
-        revenue = get_object_or_404(Revenue, id=revenue_id)
+    def update(revenue_id, user, description, notes, amount, category, payment_date, payment_method, receipt, status):
+        revenue = get_object_or_404(Revenue, id=revenue_id, user=user)
         revenue.description = description
         revenue.notes = notes
         revenue.amount = amount
@@ -45,16 +45,20 @@ class RevenueRepository:
         revenue.save()
 
     @staticmethod
-    def delete(revenue_id, active):
-        revenue = get_object_or_404(Revenue, id=revenue_id)
+    def delete(revenue_id, user, active):
+        revenue = get_object_or_404(Revenue, id=revenue_id, user=user)
         revenue.active = active
         revenue.save()
 
     @staticmethod
-    def clone(revenue_id):
-        revenue = get_object_or_404(Revenue, id=revenue_id)
+    def clone(revenue_id, user):
+        revenue = get_object_or_404(Revenue, id=revenue_id, user=user)
         revenue.pk = None
         revenue.save()
+
+    @staticmethod
+    def get_by_id(revenue_id, user):
+        return get_object_or_404(Revenue, id=revenue_id, user=user)
 
     @staticmethod
     def get_total_value(user, first_day, last_day):

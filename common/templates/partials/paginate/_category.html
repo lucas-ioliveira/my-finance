@@ -1,17 +1,38 @@
-<div style="display:flex; justify-content:flex-end; width:100%;">
-    <nav aria-label="Page navigation example">
-        <ul class="pagination">
+{% if categories.paginator.count > 0 %}
+<div class="listing-footer">
+    <div class="small text-muted">
+        Mostrando <strong>{{ categories.start_index }}–{{ categories.end_index }}</strong> de <strong>{{ categories.paginator.count }}</strong> categorias
+    </div>
+    {% if categories.paginator.num_pages > 1 %}
+    <nav aria-label="Paginação de categorias">
+        <ul class="pagination pagination-sm">
+            {% if categories.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ categories.previous_page_number }}{% if query_params %}&{{ query_params }}{% endif %}" aria-label="Anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link"><i class="fa-solid fa-chevron-left"></i></span></li>
+            {% endif %}
+
             {% for pagina in categories.paginator.page_range %}
-                {% if categories.number == pagina %}
-                    <li class="page-item active">
-                        <a class="page-link" href="?page={{ pagina }}&search={{ request.GET.search }}">{{ pagina }}</a>
-                    </li>
-                {% else %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ pagina }}&search={{ request.GET.search }}">{{ pagina }}</a>
-                    </li>
-                {% endif %}
+                <li class="page-item {% if categories.number == pagina %}active{% endif %}">
+                    <a class="page-link" href="?page={{ pagina }}{% if query_params %}&{{ query_params }}{% endif %}">{{ pagina }}</a>
+                </li>
             {% endfor %}
+
+            {% if categories.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ categories.next_page_number }}{% if query_params %}&{{ query_params }}{% endif %}" aria-label="Próxima">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link"><i class="fa-solid fa-chevron-right"></i></span></li>
+            {% endif %}
         </ul>
     </nav>
+    {% endif %}
 </div>
+{% endif %}

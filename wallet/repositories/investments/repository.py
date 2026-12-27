@@ -20,7 +20,7 @@ class InvestmentsRepository:
 
     @staticmethod
     def get_by_investment_date(initial_date, final_date, user):
-        return Investments.objects.filter(investment_date__range=[initial_date, final_date], user=user)
+        return Investments.objects.filter(investment_date__range=[initial_date, final_date], user=user, active=True)
 
     @staticmethod
     def create(user, description, notes, amount, category, investment_date, investment_method, receipt):
@@ -31,8 +31,8 @@ class InvestmentsRepository:
         investment.save()
 
     @staticmethod
-    def update(investments_id, description, notes, amount, category, investment_date, due_date, investment_method, receipt, status):
-        investments = get_object_or_404(Investments, id=investments_id)
+    def update(investments_id, user, description, notes, amount, category, investment_date, due_date, investment_method, receipt, status):
+        investments = get_object_or_404(Investments, id=investments_id, user=user)
         investments.description = description
         investments.notes = notes
         investments.amount = amount
@@ -46,16 +46,20 @@ class InvestmentsRepository:
         investments.save()
 
     @staticmethod
-    def delete(investments_id, active):
-        category = get_object_or_404(Investments, id=investments_id)
-        category.active = active
-        category.save()
+    def delete(investments_id, user, active):
+        investment = get_object_or_404(Investments, id=investments_id, user=user)
+        investment.active = active
+        investment.save()
 
     @staticmethod
-    def clone(investments_id):
-        investments = get_object_or_404(Investments, id=investments_id)
+    def clone(investments_id, user):
+        investments = get_object_or_404(Investments, id=investments_id, user=user)
         investments.pk = None
         investments.save()
+
+    @staticmethod
+    def get_by_id(investments_id, user):
+        return get_object_or_404(Investments, id=investments_id, user=user)
 
     @staticmethod
     def get_total_value(user, first_day, last_day):

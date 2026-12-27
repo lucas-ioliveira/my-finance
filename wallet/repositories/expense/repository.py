@@ -23,18 +23,18 @@ class ExpenseRepository:
 
     @staticmethod
     def get_by_filters(filter_type, initial_date, final_date, user):
+        base = Expense.objects.filter(user=user, active=True)
         if filter_type == 'payment_date' and initial_date and final_date:
-            expense = Expense.objects.filter(payment_date__range=[initial_date, final_date], user=user)
+            return base.filter(payment_date__range=[initial_date, final_date])
         elif filter_type == 'due_date' and initial_date and final_date:
-            expense = Expense.objects.filter(due_date__range=[initial_date, final_date], user=user)
+            return base.filter(due_date__range=[initial_date, final_date])
         elif filter_type == 'todos' and initial_date and final_date:
-            expense = Expense.objects.filter(
+            return base.filter(
                 Q(payment_date__range=(initial_date, final_date))
-                | Q(due_date__range=(initial_date, final_date)),
-                user=user
+                | Q(due_date__range=(initial_date, final_date))
             )
 
-        return expense
+        return base
 
     @staticmethod
     def create(user, description, notes, amount, category_id, due_date, payment_date, payment_method, receipt, repeat, status):
@@ -56,8 +56,8 @@ class ExpenseRepository:
             due_date += relativedelta(months=1)
 
     @staticmethod
-    def update(expense_id, description, notes, amount, category, payment_date, due_date, payment_method, receipt, status):
-        expense = get_object_or_404(Expense, id=expense_id)
+    def update(expense_id, user, description, notes, amount, category, payment_date, due_date, payment_method, receipt, status):
+        expense = get_object_or_404(Expense, id=expense_id, user=user)
         expense.description = description
         expense.notes = notes
         expense.amount = amount
@@ -71,14 +71,14 @@ class ExpenseRepository:
         expense.save()
 
     @staticmethod
-    def delete(expense_id, active):
-        expense = get_object_or_404(Expense, id=expense_id)
+    def delete(expense_id, user, active):
+        expense = get_object_or_404(Expense, id=expense_id, user=user)
         expense.active = active
         expense.save()
 
     @staticmethod
-    def clone(expense_id):
-        expense = get_object_or_404(Expense, id=expense_id)
+    def clone(expense_id, user):
+        expense = get_object_or_404(Expense, id=expense_id, user=user)
         expense.pk = None
         expense.save()
 

@@ -22,14 +22,14 @@ class CategoryRepository:
         )
 
     @staticmethod
-    def update(category_id, name, description):
-        category = get_object_or_404(Category, id=category_id)
+    def update(category_id, user, name, description):
+        category = get_object_or_404(Category, id=category_id, user=user)
         category.name = name
         category.description = description
         category.save()
 
     @staticmethod
-    def delete(category_id, active):
-        category = get_object_or_404(Category, id=category_id)
+    def delete(category_id, user, active):
+        category = get_object_or_404(Category, id=category_id, user=user)
         category.active = active
         category.save()
