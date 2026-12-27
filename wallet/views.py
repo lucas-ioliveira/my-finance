@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.utils.decorators import method_decorator
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from wallet.services.category.service import CategoryService
 from wallet.repositories.category.repository import CategoryRepository
@@ -140,6 +141,20 @@ class RevenueReceiptView(View):
 
 
 @method_decorator(login_required, name='dispatch')
+class RevenuePayView(View):
+    def post(self, request, revenue_id):
+        next_url = request.POST.get('next')
+        try:
+            RevenueRepository.mark_as_paid(revenue_id, request.user)
+            messages.success(request, "Receita marcada como paga!")
+        except Exception:
+            messages.error(request, "Erro ao marcar receita como paga!")
+        if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+            return redirect(next_url)
+        return redirect('revenue')
+
+
+@method_decorator(login_required, name='dispatch')
 class ExpenseView(View):
     def get(self, request):
         try:
@@ -217,6 +232,20 @@ class ExpenseReceiptView(View):
 
 
 @method_decorator(login_required, name='dispatch')
+class ExpensePayView(View):
+    def post(self, request, expense_id):
+        next_url = request.POST.get('next')
+        try:
+            ExpenseRepository.mark_as_paid(expense_id, request.user)
+            messages.success(request, "Despesa marcada como paga!")
+        except Exception:
+            messages.error(request, "Erro ao marcar despesa como paga!")
+        if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+            return redirect(next_url)
+        return redirect('expense')
+
+
+@method_decorator(login_required, name='dispatch')
 class InvestmentsView(View):
     def get(self, request):
         try:
@@ -291,3 +320,17 @@ class InvestmentsReceiptView(View):
         except Exception:
             messages.error(request, "Erro ao carregar arquivo!")
             return redirect('investments')
+
+
+@method_decorator(login_required, name='dispatch')
+class InvestmentsRealizeView(View):
+    def post(self, request, investments_id):
+        next_url = request.POST.get('next')
+        try:
+            InvestmentsRepository.mark_as_realized(investments_id, request.user)
+            messages.success(request, "Investimento marcado como realizado!")
+        except Exception:
+            messages.error(request, "Erro ao marcar investimento como realizado!")
+        if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+            return redirect(next_url)
+        return redirect('investments')

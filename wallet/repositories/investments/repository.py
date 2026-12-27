@@ -62,6 +62,13 @@ class InvestmentsRepository:
         return get_object_or_404(Investments, id=investments_id, user=user)
 
     @staticmethod
+    def mark_as_realized(investments_id, user):
+        investment = get_object_or_404(Investments, id=investments_id, user=user, active=True)
+        investment.status = 'Realizado'
+        investment.save()
+        return investment
+
+    @staticmethod
     def get_total_value(user, first_day, last_day):
         return Investments.objects.filter(
             user=user, active=True, status='Realizado',

@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from django.shortcuts import get_object_or_404
 from django.db.models import Q
 from django.db.models import Sum
@@ -105,3 +106,34 @@ class ExpenseRepository:
     @staticmethod
     def get_by_id(expense_id, user):
         return get_object_or_404(Expense, id=expense_id, user=user)
+
+    @staticmethod
+    def mark_as_paid(expense_id, user):
+        expense = get_object_or_404(Expense, id=expense_id, user=user, active=True)
+        expense.status = 'Pago'
+        if not expense.payment_date:
+            expense.payment_date = date.today()
+        expense.save()
+        return expense
+
+    @staticmethod
+    def mark_overdue_expenses(user):
+        return Expense.objects.filter(
+            user=user,
+            active=True,
+            status='Pendente',
+            due_date__lt=date.today(),
+        ).update(status='Atrasado')
+
+    @staticmethod
+    def get_due_alerts(user, days=7):
+        today = date.today()
+        limit_date = today + timedelta(days=days)
+        base = Expense.objects.filter(user=user, active=True).select_related('category')
+        overdue = base.filter(status='Atrasado').order_by('due_date')
+        upcoming = base.filter(
+            status='Pendente',
+            due_date__gte=today,
+            due_date__lte=limit_date,
+        ).order_by('due_date')
+        return overdue, upcoming

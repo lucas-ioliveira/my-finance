@@ -106,6 +106,86 @@
                     </div>
                 </div>
 
+                <!-- Due Alerts Section -->
+                {% if alert_total_count > 0 %}
+                <div class="listing-card mb-4">
+                    <div class="profile-section-header">
+                        <h2 class="profile-section-title">
+                            <i class="fa-solid fa-bell {% if alert_overdue_count > 0 %}text-danger{% else %}text-warning{% endif %}"></i>
+                            <span>Atenção: Vencimentos e Atrasos</span>
+                            {% if alert_overdue_count > 0 %}
+                                <span class="status-pill status-pill-danger">{{ alert_overdue_count }} em atraso</span>
+                            {% endif %}
+                            {% if alert_upcoming_count > 0 %}
+                                <span class="status-pill status-pill-warning">{{ alert_upcoming_count }} nos próximos 7 dias</span>
+                            {% endif %}
+                        </h2>
+                        <a href="{% url 'expense' %}" class="btn btn-outline-secondary btn-sm">Ver todas</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="finance-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 120px;">Status</th>
+                                    <th>Despesa</th>
+                                    <th style="width: 135px;">Vencimento</th>
+                                    <th class="text-end" style="width: 140px;">Valor</th>
+                                    <th class="text-center" style="width: 120px;">Ação rápida</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in alert_overdue_list|slice:":5" %}
+                                    <tr>
+                                        <td><span class="status-pill status-pill-danger">Atrasado</span></td>
+                                        <td>
+                                            <div class="item-title">{{ item.description }}</div>
+                                            <div class="item-meta">
+                                                {% if item.category %}<span class="category-tag">{{ item.category }}</span>{% endif %}
+                                                {% if item.payment_method %}<span>{{ item.payment_method }}</span>{% endif %}
+                                            </div>
+                                        </td>
+                                        <td><span class="date-primary text-danger">{{ item.due_date|date:"d/m/Y" }}</span></td>
+                                        <td class="amount-cell amount-expense">R$ {{ item.amount|floatformat:2|intcomma }}</td>
+                                        <td class="text-center">
+                                            <form method="POST" action="{% url 'expense-pay' item.id %}" class="d-inline">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                                <button type="submit" class="btn btn-outline-success btn-sm py-0 px-2" title="Marcar como pago">
+                                                    <i class="fa-solid fa-check me-1"></i>Pagar
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                {% for item in alert_upcoming_list|slice:":5" %}
+                                    <tr>
+                                        <td><span class="status-pill status-pill-warning">Pendente</span></td>
+                                        <td>
+                                            <div class="item-title">{{ item.description }}</div>
+                                            <div class="item-meta">
+                                                {% if item.category %}<span class="category-tag">{{ item.category }}</span>{% endif %}
+                                                {% if item.payment_method %}<span>{{ item.payment_method }}</span>{% endif %}
+                                            </div>
+                                        </td>
+                                        <td><span class="date-primary">{{ item.due_date|date:"d/m/Y" }}</span></td>
+                                        <td class="amount-cell amount-expense">R$ {{ item.amount|floatformat:2|intcomma }}</td>
+                                        <td class="text-center">
+                                            <form method="POST" action="{% url 'expense-pay' item.id %}" class="d-inline">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                                <button type="submit" class="btn btn-outline-success btn-sm py-0 px-2" title="Marcar como pago">
+                                                    <i class="fa-solid fa-check me-1"></i>Pagar
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+
                 <!-- Charts -->
                 <div class="row g-3">
                     <div class="col-xl-6 col-12">

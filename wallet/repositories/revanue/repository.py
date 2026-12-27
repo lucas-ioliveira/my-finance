@@ -61,6 +61,13 @@ class RevenueRepository:
         return get_object_or_404(Revenue, id=revenue_id, user=user)
 
     @staticmethod
+    def mark_as_paid(revenue_id, user):
+        revenue = get_object_or_404(Revenue, id=revenue_id, user=user, active=True)
+        revenue.status = 'Pago'
+        revenue.save()
+        return revenue
+
+    @staticmethod
     def get_total_value(user, first_day, last_day):
         return Revenue.objects.filter(
             user=user, active=True, status='Pago',
