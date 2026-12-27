@@ -39,7 +39,8 @@ class RevenueRepository:
         revenue.category_id = category
         revenue.payment_date = payment_date
         revenue.payment_method = payment_method
-        revenue.receipt = receipt
+        if receipt:
+            revenue.receipt = receipt
         revenue.status = status
         revenue.save()
 

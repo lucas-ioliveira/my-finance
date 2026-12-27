@@ -40,7 +40,8 @@ class InvestmentsRepository:
         investments.investment_date = investment_date
         investments.due_date = due_date
         investments.investment_method = investment_method
-        investments.receipt = receipt
+        if receipt:
+            investments.receipt = receipt
         investments.status = status
         investments.save()
 

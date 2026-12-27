@@ -65,7 +65,8 @@ class ExpenseRepository:
         expense.payment_date = payment_date
         expense.due_date = due_date
         expense.payment_method = payment_method
-        expense.receipt = receipt
+        if receipt:
+            expense.receipt = receipt
         expense.status = status
         expense.save()
 

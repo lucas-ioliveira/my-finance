@@ -81,7 +81,7 @@ class ExpenseService:
             payment_date = None
         due_date = request.POST.get('data_vencimento_edit')
         payment_method = request.POST.get('forma_pagamento_edit')
-        receipt = request.POST.get('file_edit')
+        receipt = request.FILES.get('file_edit')
         status = request.POST.get('status_edit')
 
         ExpenseRepository.update(expense_id, description, notes, amount, category, payment_date, due_date, payment_method, receipt, status)

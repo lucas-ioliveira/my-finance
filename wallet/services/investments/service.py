@@ -61,7 +61,7 @@ class InvestmentsService:
 
         due_date = request.POST.get('data_vencimento_edit')
         investment_method = request.POST.get('metodo_investimento_edit')
-        receipt = request.POST.get('file_edit')
+        receipt = request.FILES.get('file_edit')
         status = request.POST.get('status_edit')
 
         InvestmentsRepository.update(investments_id, description, notes, amount, category, investment_date, due_date, investment_method, receipt, status)

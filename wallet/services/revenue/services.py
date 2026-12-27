@@ -49,7 +49,7 @@ class RevenueService:
         category = request.POST.get('categoria_edit')
         payment_date = request.POST.get('data_pagamento_edit')
         payment_method = request.POST.get('forma_pagamento_edit')
-        receipt = request.POST.get('file_edit')
+        receipt = request.FILES.get('file_edit')
         status = request.POST.get('status_edit')
 
         RevenueRepository.update(revenue_id, description, notes, amount, category, payment_date, payment_method, receipt, status)
