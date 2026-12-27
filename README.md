@@ -55,13 +55,13 @@ As páginas internas são acessíveis apenas com usuário autenticado; Home, Log
 
 ### Dashboard
 
-Visão geral do mês com KPIs de **Receitas**, **Despesas**, **Investimentos** e **Saldo**, gráficos interativos por categoria e evolução mensal das despesas, além de filtro por período.
+Visão geral do mês com KPIs de **Receitas**, **Despesas**, **Investimentos** e **Saldo**, bloco de **alertas de vencimento e atrasos** (com atualização automática de despesas vencidas e baixa em 1 clique), sininho de notificações no topo, gráficos interativos por categoria e filtro por período.
 
 ![Dashboard](docs/img/dashboard.png)
 
 ### Despesas
 
-Listagem com cards de resumo (Total filtrado, Pago, Pendente e Atrasado), navegação rápida por mês, chips de filtro por status, busca, modal de detalhes, anexos de comprovantes no MinIO, clonagem e exportação em Excel.
+Listagem com cards de resumo (Total filtrado, Pago, Pendente e Atrasado), navegação rápida por mês, chips de filtro por status, busca, **baixa em 1 clique** (marcando como pago automaticamente), modal de detalhes, anexos de comprovantes no MinIO, clonagem e exportação em Excel.
 
 ![Despesas - lista](docs/img/despesa_lista.png)
 
