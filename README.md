@@ -1,254 +1,116 @@
-# MyFinance.
+# MyFinance
 
-Nesse repositório contém um projeto fullstack realizado o front-end com Html, Css, BootStrap 4, JavaScript e o back-end com Python e o framework Django.
+Sistema fullstack de controle financeiro pessoal desenvolvido com **Python**, **Django 5**, **HTML**, **CSS**, **Bootstrap 5**, **JavaScript**, **Chart.js**, **MinIO (S3)** e **Docker**.
 
-O projeto consiste em um sistema para controle financeiro pessoal, é possível acompanhar toda a sua vida financeira em um só lugar, o sistema permite gerenciar despesas, receitas e investimentos. Também contém funcionalidades de relatório, como por exemplo, baixar uma planilha em excel com os dados das despesas, receitas e investimentos de acordo com os filtros escolhidos pelo usuário.
+Com o MyFinance é possível acompanhar toda a sua vida financeira em um só lugar: gerenciar **despesas**, **receitas**, **investimentos** e **categorias**, anexar **comprovantes** no MinIO com download autenticado, visualizar gráficos no **Dashboard**, acompanhar **atividades recentes** e exportar relatórios em **Excel (`.xlsx`)** de acordo com os filtros escolhidos.
 
-<br>
+---
 
-<h2>Pré-requisitos</h2>
+## Pré-requisitos
 
-- [Docker](https://www.docker.com/) 
+- [Docker](https://www.docker.com/) e Docker Compose
 
-<br>
-
-<h2>Clone</h2>
+## Clone
 
 ```bash
 git clone https://github.com/lucas-ioliveira/my-finance.git
+cd my-finance
 ```
 
-<br>
+## 🚀 Primeiros passos
 
-<h2 id="started">🚀 Primeiros passos</h2>
-
-<p>Basta entrar no diretório do projeto e no terminal rodar o comando:</p> 
-
+1. Configure as variáveis de ambiente em `envs/.env` (chaves do Django, banco de dados e credenciais do MinIO/S3).
+2. Crie a rede Docker `backend` (se ainda não existir) e suba o container:
 
 ```bash
+docker network create backend
 docker compose -f docker-compose.yml up -d --build
 ```
 
-<p>Isso fará com que todas as dependências sejam instaladas e um container docker seja executado.</p>
-
-<br>
-
-<p>Verifique se o container está em execução com o comando:</p>
+3. Verifique se o container está em execução:
 
 ```bash
 docker ps -a
 ```
 
-<br>
+A aplicação ficará disponível em `http://localhost:8005`.
 
-<h2 id="routes">📍Rotas</h2>
+---
 
-<p>As páginas são acessíveis somente com o usuário autenticado, obviamente, a home, login e cadastro são de livre acesso.</p>
+## 📍 Telas do Sistema
 
-**Home**
+As páginas internas são acessíveis apenas com usuário autenticado; Home, Login e Cadastro são públicas.
+
+### Home
 
 ![Home](docs/img/new-home.png)
 
-<br>
+### Login
 
-**Login**
+![Login](docs/img/new-login.png)
 
-![Home](docs/img/new-login.png)
+### Cadastre-se
 
-<br>
+![Cadastre-se](docs/img/new-register.png)
 
-**Cadastre-se**
+### Dashboard
 
-![Home](docs/img/new-register.png)
+Visão geral do mês com KPIs de **Receitas**, **Despesas**, **Investimentos** e **Saldo**, gráficos interativos por categoria e evolução mensal das despesas, além de filtro por período.
 
-<br>
+![Dashboard](docs/img/dashboard.png)
 
-**Dashboard**
+### Despesas
 
-<p>Ao realizar o login, o usuário é direcionado para o seu dashboard</p>
-
-![Dashboard ](docs/img/logado.png)
-
-<br>
-
-<p>Algumas informações relevantes são apresentadas, como o valor total de receitas, despesas, investimentos e o saldo (Equivalente a subtração das despesas e investimentos). Também conta com informações de câmbio, trazendo a cotação do dia das principais moedas e atividades recentes que são as ações do usuário no sistema.</p>
-
-![Dashboard ](docs/img/dashboard.png)
-
-<br>
-
-<p>No dashboard também conta com um filtro de períodos onde o usuário pode filtrar as datas que deseja e os cards com os valores serão atualizados de acordo com o filtro.</p>
-
-![Modal de período ](docs/img/filtrar.png)
-
-<br>
-
-**Perfil**
-
-<p>Visualização geral do perfil</p>
-
-![Perfil](docs/img/perfil.png)
-
-<br>
-
-<p>Alterar senha</p>
-
-![Perfil - Alterar senha](docs/img/alterar_senha.png)
-
-<br>
-
-<p>Alterar informações pessoais</p>
-
-![Perfil - Alterar info pessoais](docs/img/alterar_info_pessoal.png)
-
-<br>
-
-<p>Alterar endereço</p>
-<p>Obs: Ao alterar o endereço, basta digitar somente o cep que os demais campos serão preenchidos automáticamente.</p>
-
-![Perfil - Alterar endereço](docs/img/alterar_endereco.png)
-
-<br>
-
-**Categorias**
-
-<p>Lista de categorias cadastradas</p>
-
-![Categorias - lista](docs/img/categorias.png)
-
-<br>
-
-<p>Adicionar categoria</p>
-
-![Categorias - modal para adicionar](docs/img/add_categoria.png)
-
-<br>
-
-<p>Editar categoria</p>
-
-![Categorias - modal para editar](docs/img/editar_categoria.png)
-
-<br>
-
-<p>Excluir categoria</p>
-
-![Categorias - alerta para excluir](docs/img/excluir_categoria.png)
-
-<br>
-
-**Despesas**
-
-
-<p>Lista de despesas cadastradas</p>
+Listagem com cards de resumo (Total filtrado, Pago, Pendente e Atrasado), navegação rápida por mês, chips de filtro por status, busca, modal de detalhes, anexos de comprovantes no MinIO, clonagem e exportação em Excel.
 
 ![Despesas - lista](docs/img/despesa_lista.png)
 
-<br>
+### Receitas
 
-<p>Adicionar despesas</p>
+Controle de entradas com resumo financeiro, filtros combináveis, comprovantes e exportação em Excel.
 
-![Despesas - modal para adicionar](docs/img/add_despesa.png)
+![Receitas - lista](docs/img/receita_lista.png)
 
-<br>
+### Investimentos
 
-<p>Editar despesas</p>
-
-![Despesas - modal para editar](docs/img/edit_despesa.png)
-
-<br>
-
-<p>Excluir despesas</p>
-
-![Despesas - alerta para excluir](docs/img/alerta_despesa.png)
-
-<br>
-
-**Receitas**
-
-<p>Lista de receita cadastradas</p>
-
-![Receita - lista](docs/img/receita_lista.png)
-
-<br>
-
-<p>Adicionar receita</p>
-
-![Receita - modal para adicionar](docs/img/add_receita.png)
-
-<br>
-
-<p>Editar receita</p>
-
-![Receita - modal para editar](docs/img/editar_receita.png)
-
-<br>
-
-<p>Excluir receita</p>
-
-![Receita - alerta para excluir](docs/img/alerta_receita.png)
-
-<br>
-
-**Investimentos**
-
-<p>Lista de investimentos cadastradas</p>
+Acompanhamento de aportes por método e categoria, com status de realização, comprovantes e relatórios.
 
 ![Investimentos - lista](docs/img/investimentos.png)
 
-<br>
+### Categorias
 
-<p>Adicionar investimentos</p>
+Gerenciamento de categorias personalizadas para classificar todas as movimentações.
 
-![Investimentos - modal para adicionar](docs/img/add_investimento.png)
+![Categorias - lista](docs/img/categorias.png)
 
-<br>
+### Atividades Recentes
 
-<p>Editar investimentos</p>
+Auditoria organizada em abas de **Criações**, **Atualizações** e **Exclusões** registradas na conta.
 
-![Investimentos - modal para editar](docs/img/editar_investimento.png)
+![Atividades Recentes](docs/img/atividades_recentes.png)
 
-<br>
+### Perfil
 
-<p>Excluir investimentos</p>
+Visualização e edição de informações de acesso, dados pessoais, alteração de senha e endereço com preenchimento automático via consulta de CEP.
 
-![Investimentos - alerta para excluir](docs/img/alerta_investimento.png)
+![Perfil](docs/img/perfil.png)
 
-<br>
+---
 
-**Relatórios**
+## 📊 Relatórios em Excel
 
-##### Download para excel
+Cada módulo possui um modal dedicado para filtrar por status, categoria, período e forma de pagamento e baixar a planilha `.xlsx`:
 
-<p>Exportar Despesa</p>
+![Exportar Despesas](docs/img/exportar_despesa.png)
 
-![Investimentos - lista](docs/img/exportar_despesa.png)
+---
 
-<br>
+## 🗄️ Modelagem e Arquitetura
 
-<p>Exportar Receita</p>
+### Modelagem do banco de dados
 
-![Investimentos - modal para adicionar](docs/img/exportar_receita.png)
+![Modelagem do banco](docs/img/modelagem.png)
 
-<br>
+### Schema
 
-<p>Exportar investimentos</p>
-
-![Investimentos - modal para editar](docs/img/exportar_investimento.png)
-
-<br>
-
-**Modelagem e arquitetura**
-
-<p>Modelagem do banco de dados</p>
-
-![Tabelas do banco](docs/img/modelagem.png)
-
-<br>
-
-<p>schema</p>
-
-![Tabelas do banco](docs/img/schema.png)
-
-
-
-
+![Schema do banco](docs/img/schema.png)
