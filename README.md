@@ -1,6 +1,6 @@
 # MyFinance
 
-Sistema fullstack de controle financeiro pessoal desenvolvido com **Python**, **Django 5**, **HTML**, **CSS**, **Bootstrap 5**, **JavaScript**, **Chart.js**, **MinIO (S3)** e **Docker**.
+Sistema fullstack de controle financeiro pessoal desenvolvido com **Python**, **Django 5**, **Gunicorn**, **WhiteNoise**, **HTML**, **CSS**, **Bootstrap 5**, **JavaScript**, **Chart.js**, **MinIO (S3)** e **Docker**.
 
 Com o MyFinance é possível acompanhar toda a sua vida financeira em um só lugar: gerenciar **despesas**, **receitas**, **investimentos** e **categorias**, anexar **comprovantes** no MinIO com download autenticado, visualizar gráficos no **Dashboard**, acompanhar **atividades recentes** e exportar relatórios em **Excel (`.xlsx`)** de acordo com os filtros escolhidos.
 
@@ -19,8 +19,13 @@ cd my-finance
 
 ## 🚀 Primeiros passos
 
-1. Configure as variáveis de ambiente em `envs/.env` (chaves do Django, banco de dados e credenciais do MinIO/S3).
-2. Crie a rede Docker `backend` (se ainda não existir) e suba o container:
+1. Crie seu arquivo de ambiente a partir do exemplo e preencha suas credenciais:
+
+```bash
+cp envs/.env.example envs/.env
+```
+
+2. Crie a rede Docker `backend` (se ainda não existir) e suba o container (com `migrate`, `collectstatic` e `gunicorn` configurados automaticamente):
 
 ```bash
 docker network create backend
