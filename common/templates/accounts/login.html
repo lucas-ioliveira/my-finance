@@ -1,65 +1,154 @@
-{% load bootstrap4 %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
-  <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <link rel="icon" href="{% static 'icons/icon2.png' %}" sizes="32x32" type="image/png">
-      {% bootstrap_css %}
-      
-      <style>
-        body {
-            background-color: #f3f4f6 !important;
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{% static 'icons/icon2.png' %}" sizes="32x32" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>MyFinance | Entrar</title>
+
+    <style>
+        :root {
+            --mf-primary: #059669;
+            --mf-primary-hover: #047857;
+            --mf-accent: #0d9488;
         }
-      </style>
 
-      <title>Login</title>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 55%, #f1f5f9 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #0f172a;
+        }
 
-  </head>
+        .auth-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+            background: #ffffff;
+        }
 
-  <body class="bg-gray-200 d-flex flex-column min-vh-100">
+        .mf-brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--mf-primary), var(--mf-accent));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.05rem;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+        }
 
-    <div class="container flex-grow-1 d-flex flex-column justify-content-center">
+        .auth-form input {
+            display: block;
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.95rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.6rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
 
-          <div class="row justify-content-center w-100">
-              <div class="col-xl-10 col-lg-12 col-md-9">
-                  <div class="card o-hidden border-0 shadow-lg my-5">
-                      <div class="card-body p-0">
-                          <div class="row no-gutters border rounded-3">
-                              <div class="col-lg-6 d-flex align-items-center justify-content-center bg-white">
-                                  <img src="{% static 'images/undraw_Projections.png' %}" alt="Login Image" class="img-fluid p-4" style="max-height: 400px;">
-                              </div>
-                              <div class="col-lg-6">
-                                  <div class="p-5">
-                                      <div class="text-center">
-                                          <h1 class="h4 text-gray-900 mb-4">Login</h1>
-                                      </div>
-                                      <form class="user" method="POST" action="{% url 'login' %}">
-                                          {% csrf_token %}
-                                          {% bootstrap_form form %}
-                                          <button type="submit" class="btn btn-block btn-primary mt-4">Entrar</button>
-                                      </form>
-                                      <hr class="my-4">
-                                      <div class="text-center">
-                                          <a class="small text-decoration-none" href="{% url 'register' %}">Criar uma conta!</a>
-                                      </div>
-                                  </div>
-                              </div> 
-                          </div> 
-                      </div>
-                  </div>
-              </div>
-          </div>
-      </div>
+        .auth-form input:focus {
+            outline: none;
+            border-color: var(--mf-primary);
+            box-shadow: 0 0 0 0.2rem rgba(5, 150, 105, 0.18);
+        }
 
-      <footer class="mt-auto bg-white py-4 shadow-sm">
-          <div class="container">
-              <div class="text-muted text-center">Copyright &copy; {% now 'Y' %} MyFinance todos os direitos reservados.</div>
-          </div>
-      </footer>
-  
-    {% bootstrap_javascript jquery='full' %}
+        .btn-mf {
+            background: linear-gradient(135deg, var(--mf-primary), var(--mf-accent));
+            border: 0;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.7rem 1rem;
+            border-radius: 0.6rem;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+        }
 
-  </body>
+        .btn-mf:hover {
+            color: #ffffff;
+            filter: brightness(0.95);
+        }
+
+        .link-mf {
+            color: var(--mf-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .link-mf:hover {
+            color: var(--mf-primary-hover);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container flex-grow-1 d-flex align-items-center justify-content-center py-5">
+        <div class="row justify-content-center w-100">
+            <div class="col-xl-9 col-lg-10">
+                <div class="auth-card">
+                    <div class="row g-0">
+                        <div class="col-lg-6 d-none d-lg-flex flex-column align-items-center justify-content-center p-5" style="background: #f8fafc; border-right: 1px solid #f1f5f9;">
+                            <img src="{% static 'images/undraw_Projections.png' %}" alt="MyFinance" class="img-fluid" style="max-height: 340px;">
+                        </div>
+                        <div class="col-lg-6 p-4 p-md-5">
+                            <div class="text-center mb-4">
+                                <a href="{% url 'home' %}" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark mb-3">
+                                    <span class="mf-brand-icon"><i class="fa-solid fa-wallet"></i></span>
+                                    <span class="fs-5 fw-bold" style="letter-spacing: -0.02em;">MyFinance</span>
+                                </a>
+                                <h1 class="h4 fw-bold mb-1">Bem-vindo de volta</h1>
+                                <p class="text-muted small mb-0">Acesse sua conta para gerenciar suas finanças</p>
+                            </div>
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger py-2 small" role="alert">
+                                    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <form class="auth-form" method="POST" action="{% url 'login' %}">
+                                {% csrf_token %}
+                                {% for field in form %}
+                                    <div class="mb-3">
+                                        <label for="{{ field.id_for_label }}" class="form-label small fw-semibold text-secondary">{{ field.label }}</label>
+                                        {{ field }}
+                                        {% for error in field.errors %}
+                                            <div class="text-danger small mt-1">{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endfor %}
+                                <button type="submit" class="btn btn-mf w-100 mt-2">Entrar</button>
+                            </form>
+
+                            <hr class="my-4">
+                            <div class="text-center small text-muted">
+                                Ainda não tem conta? <a class="link-mf" href="{% url 'register' %}">Criar conta</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-3">
+        <div class="container">
+            <div class="text-muted text-center small">&copy; {% now 'Y' %} <strong>MyFinance</strong>. Controle financeiro pessoal.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
 </html>

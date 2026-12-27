@@ -39,6 +39,7 @@ jobs:
 
       - name: Configurar variáveis de ambiente
         run: |
+          mkdir -p envs
           cat <<EOF > envs/.env
           DEBUG=False
           SECRET_KEY=supersecreta

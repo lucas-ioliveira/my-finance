@@ -33,9 +33,7 @@ class CustomLogoutView(LogoutView):
         return super().post(request, *args, **kwargs)
 
 
-method_decorator(login_required, name='dispatch')
-
-
+@method_decorator(login_required, name='dispatch')
 class CustomPasswordChangeView(PasswordChangeView):
     template_name = 'accounts/profile.html'
     success_url = reverse_lazy('profile')
@@ -45,9 +43,7 @@ class CustomPasswordChangeView(PasswordChangeView):
         return super().form_valid(form)
 
 
-method_decorator(login_required, name='dispatch')
-
-
+@method_decorator(login_required, name='dispatch')
 class EnderecoView(View):
     def get(self, request):
         try:
@@ -57,9 +53,7 @@ class EnderecoView(View):
             return JsonResponse({"error": str(e)}, status=500)
 
 
-method_decorator(login_required, name='dispatch')
-
-
+@method_decorator(login_required, name='dispatch')
 class ProfileView(View):
     def get(self, request):
         try:
